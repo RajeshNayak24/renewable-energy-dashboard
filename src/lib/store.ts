@@ -1,17 +1,21 @@
 type Scenario = "base" | "optimistic";
 
 interface ProjectInputs {
-  systemSize: number; 
-  capacityFactor: number; 
-  installationCost: number; 
-  electricityRate: number; 
-  degradationRate: number; 
+  systemSize: number;
+  capacityFactor: number;
+  installationCost: number;
+  electricityRate: number;
+  degradationRate: number;
 }
 
 interface ProjectResults {
   annualEnergy: number;
   annualRevenue: number;
   totalCost: number;
+
+  npv: number;
+  irr: number;
+  payback: number;
 }
 
 interface AppState {
@@ -46,6 +50,10 @@ export const store: AppState = {
     annualEnergy: 0,
     annualRevenue: 0,
     totalCost: 0,
+
+    npv: 0,
+    irr: 0,
+    payback: 0,
   },
 
   scenario: "base",
