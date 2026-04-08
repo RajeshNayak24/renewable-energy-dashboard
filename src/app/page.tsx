@@ -10,7 +10,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-
+import MetricCard from "@/components/dashboard/MetricCard";
 
 export default function Home() {
   const [data, setData] = useState<any[]>([]);
@@ -19,7 +19,7 @@ export default function Home() {
   useEffect(() => {
     async function loadData() {
       const result = await fetchElectricityPrices();
-      console.log(result)
+      console.log(result);
       setData(result);
       setLoading(false);
     }
@@ -27,8 +27,16 @@ export default function Home() {
     loadData();
   }, []);
 
+  const latest = Number(data[0]?.price || 0);
+
+  const avg =
+    data.reduce((sum, item) => sum + Number(item.price), 0) / (data.length || 1);
+
+  const trend =
+    data.length > 1 ? (Number(data[0].price) > Number(data[1].price) ? "Up" : "Down") : "N/A";
+
   return (
-    <div className="p-8">
+    <div className="p-8 text-black">
       <h1 className="text-2xl font-bold mb-4">
         U.S. Electricity Price (Recent Data)
       </h1>
@@ -39,7 +47,19 @@ export default function Home() {
 
       {!loading && data.length > 0 && (
         <>
-          <div className="w-full h-80">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <MetricCard
+              title="Latest Price"
+              value={`$${latest.toFixed(3)}/kWh`}
+            />
+            <MetricCard
+              title="Average Price"
+              value={`$${avg.toFixed(3)}/kWh`}
+            />
+            <MetricCard title="Trend" value={trend} />
+          </div>
+
+          <div className="w-full h-80 text-white">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data.slice(0, 12).reverse()}>
                 <XAxis dataKey="period" />
@@ -50,7 +70,7 @@ export default function Home() {
             </ResponsiveContainer>
           </div>
 
-          <div>
+          <div  className="text-white">
             <h2 className="font-semibold mb-2">Recent Data</h2>
             <ul className="space-y-2">
               {data.slice(0, 5).map((item, index) => (
