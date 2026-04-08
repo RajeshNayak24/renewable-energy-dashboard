@@ -11,6 +11,8 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import MetricCard from "@/components/dashboard/MetricCard";
+import InputPanel from "@/components/calculator/InputPanel";
+import ResultsPanel from "@/components/calculator/ResultsPanel";
 
 export default function Home() {
   const [data, setData] = useState<any[]>([]);
@@ -30,13 +32,18 @@ export default function Home() {
   const latest = Number(data[0]?.price || 0);
 
   const avg =
-    data.reduce((sum, item) => sum + Number(item.price), 0) / (data.length || 1);
+    data.reduce((sum, item) => sum + Number(item.price), 0) /
+    (data.length || 1);
 
   const trend =
-    data.length > 1 ? (Number(data[0].price) > Number(data[1].price) ? "Up" : "Down") : "N/A";
+    data.length > 1
+      ? Number(data[0].price) > Number(data[1].price)
+        ? "Up"
+        : "Down"
+      : "N/A";
 
   return (
-    <div className="p-8 text-black">
+    <div className="p-8">
       <h1 className="text-2xl font-bold mb-4">
         U.S. Electricity Price (Recent Data)
       </h1>
@@ -47,6 +54,17 @@ export default function Home() {
 
       {!loading && data.length > 0 && (
         <>
+          <div className="w-full h-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={data.slice(0, 12).reverse()}>
+                <XAxis dataKey="period" />
+                <YAxis />
+                <Tooltip />
+                <Line type="monotone" dataKey="price" />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <MetricCard
               title="Latest Price"
@@ -59,18 +77,7 @@ export default function Home() {
             <MetricCard title="Trend" value={trend} />
           </div>
 
-          <div className="w-full h-80 text-white">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.slice(0, 12).reverse()}>
-                <XAxis dataKey="period" />
-                <YAxis />
-                <Tooltip />
-                <Line type="monotone" dataKey="price" />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div  className="text-white">
+          <div>
             <h2 className="font-semibold mb-2">Recent Data</h2>
             <ul className="space-y-2">
               {data.slice(0, 5).map((item, index) => (
@@ -79,6 +86,19 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Divider */}
+          <hr className="my-8" />
+
+          {/* Calculator Section */}
+          <div className="space-y-4">
+            <h1 className="text-2xl font-bold">Project Economics Calculator</h1>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <InputPanel />
+              <ResultsPanel />
+            </div>
           </div>
         </>
       )}

@@ -1,9 +1,18 @@
 "use client";
 
 import { store } from "@/lib/store";
+import { useEffect, useState } from "react";
 
 export default function ResultsPanel() {
-  const { results } = store;
+  const [results, setResults] = useState(store.results);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setResults({ ...store.results });
+    }, 200); 
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="p-4 border rounded-lg space-y-4">
