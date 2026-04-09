@@ -13,6 +13,7 @@ import {
 import MetricCard from "@/components/dashboard/MetricCard";
 import InputPanel from "@/components/calculator/InputPanel";
 import ResultsPanel from "@/components/calculator/ResultsPanel";
+import AIChat from "@/components/ai/AIChat";
 
 export default function Home() {
   const [data, setData] = useState<any[]>([]);
@@ -88,10 +89,8 @@ export default function Home() {
             </ul>
           </div>
 
-          {/* Divider */}
           <hr className="my-8" />
 
-          {/* Calculator Section */}
           <div className="space-y-4">
             <h1 className="text-2xl font-bold">Project Economics Calculator</h1>
 
@@ -99,6 +98,14 @@ export default function Home() {
               <InputPanel />
               <ResultsPanel />
             </div>
+          </div>
+
+          <hr className="my-8" />
+        
+          <div className="space-y-4">
+            <h1 className="text-2xl font-bold">Research Assistant</h1>
+
+            <AIChat />
           </div>
         </>
       )}

@@ -2,35 +2,30 @@
 
 import { store } from "@/lib/store";
 import { calculateProject } from "@/lib/calculations";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function InputPanel() {
   const [inputs, setInputs] = useState({ ...store.inputs });
 
-  function handleChange(
-  e: React.ChangeEvent<HTMLInputElement>
-) {
-  const { name, value } = e.target;
+  useEffect(() => {
+    calculateProject();
+  }, []);
 
-  const updated = {
-    ...inputs,
-    [name]: Number(value),
-  };
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const { name, value } = e.target;
 
-  // Update local state (triggers re-render)
-  setInputs(updated);
+    const updated = {
+      ...inputs,
+      [name]: Number(value),
+    };
 
-  // Update global store
-  store.updateInputs(updated);
+    setInputs(updated);
 
-  // Run calculations
-  calculateProject();
-}
+    store.updateInputs(updated);
+  }
   return (
     <div className="p-4 border rounded-lg space-y-4">
-      <h2 className="text-lg font-semibold">
-        Project Inputs
-      </h2>
+      <h2 className="text-lg font-semibold">Project Inputs</h2>
 
       <div className="grid grid-cols-2 gap-4">
         <input
