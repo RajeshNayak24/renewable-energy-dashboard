@@ -11,6 +11,15 @@ export default function InputPanel() {
     calculateProject();
   }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setInputs({ ...store.inputs });
+      calculateProject();
+    }, 200);
+
+    return () => clearInterval(interval);
+  }, []);
+
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
 
@@ -28,6 +37,7 @@ export default function InputPanel() {
       <h2 className="text-lg font-semibold">Project Inputs</h2>
 
       <div className="grid grid-cols-2 gap-4">
+        <label htmlFor="systemSize">System Size (kW)</label>
         <input
           type="number"
           name="systemSize"
@@ -37,6 +47,7 @@ export default function InputPanel() {
           className="border p-2 rounded"
         />
 
+        <label htmlFor="capacityFactor">Capacity Factor (%)</label>
         <input
           type="number"
           name="capacityFactor"
@@ -46,6 +57,7 @@ export default function InputPanel() {
           className="border p-2 rounded"
         />
 
+        <label htmlFor="installationCost">Installation Cost ($/W)</label>
         <input
           type="number"
           name="installationCost"
@@ -55,6 +67,7 @@ export default function InputPanel() {
           className="border p-2 rounded"
         />
 
+        <label htmlFor="electricityRate">Electricity Rate ($/kWh)</label>
         <input
           type="number"
           name="electricityRate"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { store } from "@/lib/store";
 
 export default function MapView() {
   const [isMounted, setIsMounted] = useState(false);
@@ -11,7 +12,6 @@ export default function MapView() {
     setIsMounted(true);
   }, []);
 
-  // Prevent SSR + re-render issues
   if (!isMounted) return null;
 
   const locations = [
@@ -35,7 +35,7 @@ export default function MapView() {
   return (
     <div className="h-[400px] w-full rounded-lg overflow-hidden">
       <MapContainer
-        key="map" 
+        key="map"
         center={[37.8, -96]}
         zoom={4}
         scrollWheelZoom={true}
@@ -47,7 +47,16 @@ export default function MapView() {
         />
 
         {locations.map((loc, index) => (
-          <Marker key={index} position={loc.position as any}>
+          <Marker
+            key={index}
+            position={loc.position as any}
+            eventHandlers={{
+              click: () => {
+                store.setLocation(loc.name);
+                store.setElectricityRate(loc.rate);
+              },
+            }}
+          >
             <Popup>
               <strong>{loc.name}</strong>
               <br />
