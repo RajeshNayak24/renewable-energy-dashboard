@@ -15,6 +15,12 @@ import InputPanel from "@/components/calculator/InputPanel";
 import ResultsPanel from "@/components/calculator/ResultsPanel";
 import AIChat from "@/components/ai/AIChat";
 
+import dynamic from "next/dynamic";
+
+const MapView = dynamic(() => import("@/components/map/MapView"), {
+  ssr: false,
+});
+
 export default function Home() {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -101,11 +107,18 @@ export default function Home() {
           </div>
 
           <hr className="my-8" />
-        
+
           <div className="space-y-4">
             <h1 className="text-2xl font-bold">Research Assistant</h1>
 
             <AIChat />
+          </div>
+
+          <hr className="my-8" />
+          <div className="space-y-4">
+            <h1 className="text-2xl font-bold">Geographic Visualization</h1>
+
+            <MapView />
           </div>
         </>
       )}
