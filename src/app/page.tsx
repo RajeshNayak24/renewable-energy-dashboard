@@ -15,6 +15,7 @@ import InputPanel from "@/components/calculator/InputPanel";
 import ResultsPanel from "@/components/calculator/ResultsPanel";
 import AIChatModal from "@/components/ai/AIChatModal";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const MapView = dynamic(() => import("@/components/map/MapView"), {
   ssr: false,
@@ -56,12 +57,18 @@ export default function Home() {
     <div className="min-h-screen bg-zinc-950 text-zinc-100 p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         <div>
-          <h1 className="text-3xl font-bold">
-            Renewable Energy Investment Dashboard
-          </h1>
-          <p className="text-zinc-400">
-            Analyze market trends, optimize investments, and explore insights
-          </p>
+          <div className="flex items-center gap-3">
+            <Image src="/Renewenergy.png" alt="Energy" width={50} height={50} />
+            <div>
+              <h1 className="text-3xl font-bold">
+                Renewable Energy Investment Dashboard
+              </h1>
+              <p className="text-zinc-400">
+                Analyze market trends, optimize investments, and explore
+                insights
+              </p>
+            </div>
+          </div>
         </div>
 
         {loading && (
