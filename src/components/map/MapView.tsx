@@ -1,18 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { store } from "@/lib/store";
 
 export default function MapView() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) return null;
 
   const locations = [
     {
@@ -33,23 +25,24 @@ export default function MapView() {
   ];
 
   return (
-    <div className="h-[400px] w-full rounded-lg overflow-hidden">
+    <div className="h-100 w-full rounded-lg overflow-hidden">
       <MapContainer
         key="map"
-        center={[37.8, -96]}
+        center={[37.8, -96] as [number, number]}
         zoom={4}
         scrollWheelZoom={true}
         className="h-full w-full"
+        style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
-          attribution="© OpenStreetMap contributors"
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
 
         {locations.map((loc, index) => (
           <Marker
             key={index}
-            position={loc.position as any}
+            position={loc.position as [number, number]}
             eventHandlers={{
               click: () => {
                 store.setLocation(loc.name);

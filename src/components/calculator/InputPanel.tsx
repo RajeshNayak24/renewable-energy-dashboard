@@ -33,49 +33,63 @@ export default function InputPanel() {
     store.updateInputs(updated);
   }
   return (
-    <div className="p-4 border rounded-lg space-y-4">
-      <h2 className="text-lg font-semibold">Project Inputs</h2>
+    <div className="p-5 rounded-xl bg-zinc-800 border border-zinc-700 space-y-5">
+      <h2 className="text-lg font-semibold text-white">Project Inputs</h2>
 
-      <div className="grid grid-cols-2 gap-4">
-        <label htmlFor="systemSize">System Size (kW)</label>
-        <input
-          type="number"
-          name="systemSize"
-          value={inputs.systemSize}
-          onChange={handleChange}
-          placeholder="System Size (kW)"
-          className="border p-2 rounded"
-        />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* System Size */}
+        <div className="flex flex-col">
+          <label className="text-sm text-zinc-400 mb-1">System Size (kW)</label>
+          <input
+            type="number"
+            name="systemSize"
+            value={inputs.systemSize}
+            onChange={handleChange}
+            className="bg-zinc-900 hover:bg-zinc-800 transition duration-200 border border-zinc-700 text-white p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+          />
+        </div>
 
-        <label htmlFor="capacityFactor">Capacity Factor (%)</label>
-        <input
-          type="number"
-          name="capacityFactor"
-          value={inputs.capacityFactor}
-          onChange={handleChange}
-          placeholder="Capacity Factor (%)"
-          className="border p-2 rounded"
-        />
+        {/* Capacity Factor */}
+        <div className="flex flex-col">
+          <label className="text-sm text-zinc-400 mb-1">
+            Capacity Factor (%)
+          </label>
+          <input
+            type="number"
+            name="capacityFactor"
+            value={inputs.capacityFactor}
+            onChange={handleChange}
+            className="bg-zinc-900 hover:bg-zinc-800 transition duration-200 border border-zinc-700 text-white p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+          />
+        </div>
 
-        <label htmlFor="installationCost">Installation Cost ($/W)</label>
-        <input
-          type="number"
-          name="installationCost"
-          value={inputs.installationCost}
-          onChange={handleChange}
-          placeholder="Installation Cost ($/W)"
-          className="border p-2 rounded"
-        />
+        {/* Installation Cost */}
+        <div className="flex flex-col">
+          <label className="text-sm text-zinc-400 mb-1">
+            Installation Cost ($/W)
+          </label>
+          <input
+            type="number"
+            name="installationCost"
+            value={inputs.installationCost}
+            onChange={handleChange}
+            className="bg-zinc-900 hover:bg-zinc-800 transition duration-200 border border-zinc-700 text-white p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+          />
+        </div>
 
-        <label htmlFor="electricityRate">Electricity Rate ($/kWh)</label>
-        <input
-          type="number"
-          name="electricityRate"
-          value={inputs.electricityRate}
-          onChange={handleChange}
-          placeholder="Electricity Rate ($/kWh)"
-          className="border p-2 rounded"
-        />
+        {/* Electricity Rate */}
+        <div className="flex flex-col">
+          <label className="text-sm text-zinc-400 mb-1">
+            Electricity Rate ($/kWh)
+          </label>
+          <input
+            type="number"
+            name="electricityRate"
+            value={inputs.electricityRate}
+            onChange={handleChange}
+            className="bg-zinc-900 hover:bg-zinc-800 transition duration-200 border border-zinc-700 text-white p-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+          />
+        </div>
       </div>
     </div>
   );
