@@ -1,7 +1,7 @@
 "use client";
 
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
+import { LatLngExpression } from "leaflet";
 import { store } from "@/lib/store";
 
 export default function MapView() {
@@ -24,11 +24,14 @@ export default function MapView() {
     },
   ];
 
+  const center: LatLngExpression = [37.8, -96];
+
+
   return (
     <div className="h-100 w-full rounded-lg overflow-hidden">
       <MapContainer
         key="map"
-        center={[37.8, -96] as [number, number]}
+        center={center}
         zoom={4}
         scrollWheelZoom={true}
         className="h-full w-full"
