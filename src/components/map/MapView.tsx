@@ -5,23 +5,22 @@ import { store } from "@/lib/store";
 
 const MapContainer = dynamic(
   () => import("react-leaflet").then((mod) => mod.MapContainer),
-  { ssr: false }
+  { ssr: false },
 );
 
 const TileLayer = dynamic(
   () => import("react-leaflet").then((mod) => mod.TileLayer),
-  { ssr: false }
+  { ssr: false },
 );
 
 const Marker = dynamic(
   () => import("react-leaflet").then((mod) => mod.Marker),
-  { ssr: false }
+  { ssr: false },
 );
 
-const Popup = dynamic(
-  () => import("react-leaflet").then((mod) => mod.Popup),
-  { ssr: false }
-);
+const Popup = dynamic(() => import("react-leaflet").then((mod) => mod.Popup), {
+  ssr: false,
+});
 
 export default function MapView() {
   const locations = [
@@ -43,22 +42,19 @@ export default function MapView() {
   ];
 
   return (
-    <div className="h-[400px] w-full rounded-lg overflow-hidden">
-      {/* @ts-ignore */}
+    <div className="h-125 w-full rounded-lg overflow-hidden">
       <MapContainer
         center={[37.8, -96]}
         zoom={4}
         scrollWheelZoom={true}
         className="h-full w-full"
       >
-        {/* @ts-ignore */}
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution="&copy; OpenStreetMap contributors"
         />
 
         {locations.map((loc, index) => (
-          // @ts-ignore
           <Marker
             key={index}
             position={loc.position}
@@ -69,7 +65,6 @@ export default function MapView() {
               },
             }}
           >
-            {/* @ts-ignore */}
             <Popup>
               <strong>{loc.name}</strong>
               <br />
