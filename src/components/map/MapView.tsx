@@ -1,11 +1,29 @@
 "use client";
 
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import { LatLngExpression } from "leaflet";
+import dynamic from "next/dynamic";
 import { store } from "@/lib/store";
 
-export default function MapView() {
+const MapContainer = dynamic(
+  () => import("react-leaflet").then((mod) => mod.MapContainer),
+  { ssr: false }
+);
 
+const TileLayer = dynamic(
+  () => import("react-leaflet").then((mod) => mod.TileLayer),
+  { ssr: false }
+);
+
+const Marker = dynamic(
+  () => import("react-leaflet").then((mod) => mod.Marker),
+  { ssr: false }
+);
+
+const Popup = dynamic(
+  () => import("react-leaflet").then((mod) => mod.Popup),
+  { ssr: false }
+);
+
+export default function MapView() {
   const locations = [
     {
       name: "California",
@@ -24,28 +42,26 @@ export default function MapView() {
     },
   ];
 
-  const center: LatLngExpression = [37.8, -96];
-
-
   return (
-    <div className="h-100 w-full rounded-lg overflow-hidden">
+    <div className="h-[400px] w-full rounded-lg overflow-hidden">
+      {/* @ts-ignore */}
       <MapContainer
-        key="map"
-        center={center}
+        center={[37.8, -96]}
         zoom={4}
         scrollWheelZoom={true}
         className="h-full w-full"
-        style={{ height: "100%", width: "100%" }}
       >
+        {/* @ts-ignore */}
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          attribution="&copy; OpenStreetMap contributors"
         />
 
         {locations.map((loc, index) => (
+          // @ts-ignore
           <Marker
             key={index}
-            position={loc.position as [number, number]}
+            position={loc.position}
             eventHandlers={{
               click: () => {
                 store.setLocation(loc.name);
@@ -53,6 +69,7 @@ export default function MapView() {
               },
             }}
           >
+            {/* @ts-ignore */}
             <Popup>
               <strong>{loc.name}</strong>
               <br />
