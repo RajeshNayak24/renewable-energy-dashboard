@@ -47,10 +47,11 @@ export default function MapView() {
         center={[37.8, -96]}
         zoom={4}
         scrollWheelZoom={true}
-        className="h-full w-full"
+        style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          subdomains={["a", "b", "c"]}
           attribution="&copy; OpenStreetMap contributors"
         />
 
