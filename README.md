@@ -2,6 +2,7 @@
 # CDF AI Engineering Hackathon
 
 **Live URL:** <!-- Add your deployment URL here before submission e.g. https://your-app.vercel.app -->
+- https://renewable-energy-dashboard-sigma.vercel.app/
 
 Welcome! This is your personal repository for the CDF AI Engineering Hackathon. The problem statement is included in this repo - read it carefully before you start.
 
